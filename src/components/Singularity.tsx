@@ -164,8 +164,8 @@ export default function Singularity() {
         <span
           className={cn(
             "relative block w-48 h-48 rounded-full overflow-hidden bg-white transition-all duration-300",
-            isAnalyzing && "animate-pulse",
-            isSpeaking && "animate-pulse bg-zinc-100",
+            isAnalyzing && "animate-pulse brightness-90",
+            isSpeaking && "brightness-95",
             isThinking && "bg-zinc-900"
           )}
           style={{
@@ -173,6 +173,8 @@ export default function Singularity() {
               ? "0 0 60px 18px rgba(255,255,255,0.09)"
               : isRecording
               ? `0 0 ${40 + energy * 80}px ${8 + energy * 30}px rgba(255,255,255,${0.08 + energy * 0.12})`
+              : isAnalyzing
+              ? "0 0 50px 10px rgba(255,255,255,0.12)"
               : isThinking
               ? "0 0 40px 8px rgba(255,255,255,0.04)"
               : "0 0 40px 4px rgba(255,255,255,0.06)",

@@ -1,10 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { getTutorSystemPrompt, DIAGNOSIS_SENTENCE } from "@/lib/tutor";
+import { exec } from "child_process";
+import { promisify } from "util";
+import fs from "fs/promises";
+import path from "path";
+import os from "os";
 
+const execAsync = promisify(exec);
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function POST(req: NextRequest) {
+  let tempInputPath = "";
+  let tempOutputPath = "";
+
   try {
     const formData = await req.formData();
     const audioFile = formData.get("audio") as File | null;
@@ -17,16 +26,29 @@ export async function POST(req: NextRequest) {
     }
 
     const arrayBuffer = await audioFile.arrayBuffer();
-    const base64Audio = Buffer.from(arrayBuffer).toString("base64");
+    const buffer = Buffer.from(arrayBuffer);
 
-    const mimeType = audioFile.type || "audio/webm";
-    const format = mimeType.includes("mp4")
-      ? "mp4"
-      : mimeType.includes("wav")
-      ? "wav"
-      : mimeType.includes("mp3")
-      ? "mp3"
-      : "webm";
+    // Create temporary files for conversion
+    const tempDir = os.tmpdir();
+    const requestId = Math.random().toString(36).substring(7);
+    tempInputPath = path.join(tempDir, `input_${requestId}`);
+    tempOutputPath = path.join(tempDir, `output_${requestId}.wav`);
+
+    await fs.writeFile(tempInputPath, buffer);
+
+    // Convert to 16kHz mono WAV using ffmpeg
+    // -ar 16000: set sample rate to 16kHz
+    // -ac 1: set channels to 1 (mono)
+    // -y: overwrite output file
+    try {
+      await execAsync(`ffmpeg -i ${tempInputPath} -ar 16000 -ac 1 -y ${tempOutputPath}`);
+    } catch (ffmpegErr) {
+      console.error("[ffmpeg error]", ffmpegErr);
+      throw new Error("Audio conversion failed. Make sure ffmpeg is installed.");
+    }
+
+    const convertedBuffer = await fs.readFile(tempOutputPath);
+    const base64Audio = convertedBuffer.toString("base64");
 
     const systemPrompt = getTutorSystemPrompt(targetSentence, isDiagnosis);
 
@@ -42,7 +64,7 @@ export async function POST(req: NextRequest) {
           content: [
             {
               type: "input_audio",
-              input_audio: { data: base64Audio, format },
+              input_audio: { data: base64Audio, format: "wav" },
             },
           ],
         },
@@ -97,5 +119,9 @@ export async function POST(req: NextRequest) {
     console.error("[analyze]", err);
     const message = err instanceof Error ? err.message : "Analysis failed";
     return NextResponse.json({ error: message }, { status: 500 });
+  } finally {
+    // Clean up temporary files
+    if (tempInputPath) await fs.unlink(tempInputPath).catch(() => {});
+    if (tempOutputPath) await fs.unlink(tempOutputPath).catch(() => {});
   }
 }
