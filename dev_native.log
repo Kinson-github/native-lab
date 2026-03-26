@@ -1,0 +1,62 @@
+ ⚠ Self-signed certificates are currently an experimental feature, use with caution.
+  ▲ Next.js 14.2.35
+  - Local:        https://localhost:3200
+  - Network:      http://0.0.0.0:3200
+
+ ✓ Starting...
+ ✓ Ready in 966ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1042ms (527 modules)
+ GET / 200 in 1130ms
+ ✓ Compiled in 51ms (249 modules)
+ ⚠ Cross origin request detected from 192.168.1.233 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ✓ Compiled /favicon.ico in 71ms (292 modules)
+ GET /favicon.ico 200 in 97ms
+ ✓ Compiled in 53ms (249 modules)
+   Reload env: .env.local
+ ✓ Compiled in 83ms (495 modules)
+ ✓ Compiled in 55ms (249 modules)
+ ✓ Compiled in 70ms (495 modules)
+ ✓ Compiled in 122ms (509 modules)
+ ✓ Compiled in 133ms (509 modules)
+ ✓ Compiled in 45ms (249 modules)
+ ✓ Compiled in 45ms (249 modules)
+ ✓ Compiled in 66ms (249 modules)
+ ✓ Compiled in 50ms (249 modules)
+ ✓ Compiled in 55ms (249 modules)
+ ✓ Compiled in 47ms (249 modules)
+ ⚠ ./src/hooks/useRecorder.ts
+Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
+
+Import trace for requested module:
+./src/hooks/useRecorder.ts
+./src/components/Singularity.tsx
+
+./src/hooks/useRecorder.ts
+Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
+
+Import trace for requested module:
+./src/hooks/useRecorder.ts
+./src/components/Singularity.tsx
+ ⚠ ./src/hooks/useRecorder.ts
+Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
+
+Import trace for requested module:
+./src/hooks/useRecorder.ts
+./src/components/Singularity.tsx
+
+./src/hooks/useRecorder.ts
+Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
+
+Import trace for requested module:
+./src/hooks/useRecorder.ts
+./src/components/Singularity.tsx
+ ✓ Compiled in 62ms (513 modules)
+ ✓ Compiled in 87ms (513 modules)
+ ✓ Compiled in 76ms (513 modules)
+ ✓ Compiled in 39ms (251 modules)
+ ✓ Compiled in 73ms (513 modules)
+ ✓ Compiled in 130ms (513 modules)
+ ✓ Compiled in 79ms (513 modules)
+ ✓ Compiled in 77ms (513 modules)
