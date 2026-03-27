@@ -10,6 +10,15 @@ export const SKILL_LABELS: Record<SkillId, string> = {
   lexical: "Lexical",
 };
 
+/** Human-readable one-liner for each skill — shown in the UI for first-time clarity */
+export const SKILL_DESCRIPTIONS: Record<SkillId, string> = {
+  ipa: "individual sounds",
+  rhythm: "sentence flow & beat",
+  stress: "word emphasis",
+  linking: "words running together",
+  lexical: "native phrases",
+};
+
 export interface MasteryNode {
   skill_id: SkillId;
   score: number;       // 0.0 – 1.0
@@ -19,6 +28,7 @@ export interface MasteryNode {
 export interface MasteryGraph {
   nodes: Record<SkillId, MasteryNode>;
   session_count: number;
+  daily_goal: number;  // 10 by default
   placement_done: boolean;
 }
 
@@ -34,7 +44,7 @@ export function createMasteryGraph(): MasteryGraph {
   for (const id of SKILL_IDS) {
     nodes[id] = { skill_id: id, score: 0.5, history: [] };
   }
-  return { nodes, session_count: 0, placement_done: false };
+  return { nodes, session_count: 0, daily_goal: 10, placement_done: false };
 }
 
 export function applyMasteryUpdates(

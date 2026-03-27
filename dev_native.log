@@ -2,192 +2,55 @@
   ▲ Next.js 14.2.35
   - Local:        https://localhost:3200
   - Network:      http://0.0.0.0:3200
+  - Environments: .env.local
 
  ✓ Starting...
- ✓ Ready in 966ms
+ ✓ Ready in 1018ms
  ○ Compiling / ...
- ✓ Compiled / in 1042ms (527 modules)
- GET / 200 in 1130ms
- ✓ Compiled in 51ms (249 modules)
+ ✓ Compiled / in 1163ms (559 modules)
+ GET / 200 in 1262ms
+ ✓ Compiled in 60ms (265 modules)
  ⚠ Cross origin request detected from 192.168.1.233 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
- ✓ Compiled /favicon.ico in 71ms (292 modules)
- GET /favicon.ico 200 in 97ms
- ✓ Compiled in 53ms (249 modules)
-   Reload env: .env.local
- ✓ Compiled in 83ms (495 modules)
- ✓ Compiled in 55ms (249 modules)
- ✓ Compiled in 70ms (495 modules)
- ✓ Compiled in 122ms (509 modules)
- ✓ Compiled in 133ms (509 modules)
- ✓ Compiled in 45ms (249 modules)
- ✓ Compiled in 45ms (249 modules)
- ✓ Compiled in 66ms (249 modules)
- ✓ Compiled in 50ms (249 modules)
- ✓ Compiled in 55ms (249 modules)
- ✓ Compiled in 47ms (249 modules)
- ⚠ ./src/hooks/useRecorder.ts
-Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
-
-Import trace for requested module:
-./src/hooks/useRecorder.ts
-./src/components/Singularity.tsx
-
-./src/hooks/useRecorder.ts
-Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
-
-Import trace for requested module:
-./src/hooks/useRecorder.ts
-./src/components/Singularity.tsx
- ⚠ ./src/hooks/useRecorder.ts
-Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
-
-Import trace for requested module:
-./src/hooks/useRecorder.ts
-./src/components/Singularity.tsx
-
-./src/hooks/useRecorder.ts
-Attempted import error: 'getTargetSentence' is not exported from '@/lib/mastery' (imported as '_getTargetSentence').
-
-Import trace for requested module:
-./src/hooks/useRecorder.ts
-./src/components/Singularity.tsx
- ✓ Compiled in 62ms (513 modules)
- ✓ Compiled in 87ms (513 modules)
- ✓ Compiled in 76ms (513 modules)
- ✓ Compiled in 39ms (251 modules)
- ✓ Compiled in 73ms (513 modules)
- ✓ Compiled in 130ms (513 modules)
- ✓ Compiled in 79ms (513 modules)
- ✓ Compiled in 77ms (513 modules)
- GET / 200 in 75ms
- ✓ Compiled /api/analyze in 220ms (407 modules)
-[analyze] BadRequestError: 400 Invalid value: 'mp4'. Supported values are: 'wav' and 'mp3'.
-    at APIError.generate (webpack-internal:///(rsc)/./node_modules/openai/core/error.mjs:61:20)
-    at OpenAI.makeStatusError (webpack-internal:///(rsc)/./node_modules/openai/client.mjs:238:71)
-    at OpenAI.makeRequest (webpack-internal:///(rsc)/./node_modules/openai/client.mjs:407:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async POST (webpack-internal:///(rsc)/./src/app/api/analyze/route.ts:33:26)
-    at async /Users/kinson/native-lab/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
-    at async eT.execute (/Users/kinson/native-lab/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
-    at async eT.handle (/Users/kinson/native-lab/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
-    at async doRender (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1366:42)
-    at async cacheEntry.responseCache.get.routeKind (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1588:28)
-    at async DevServer.renderToResponseWithComponentsImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1496:28)
-    at async DevServer.renderPageComponent (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1924:24)
-    at async DevServer.renderToResponseImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1962:32)
-    at async DevServer.pipeImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:922:25)
-    at async NextNodeServer.handleCatchallRenderRequest (/Users/kinson/native-lab/node_modules/next/dist/server/next-server.js:272:17)
-    at async DevServer.handleRequestImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:818:17)
-    at async /Users/kinson/native-lab/node_modules/next/dist/server/dev/next-dev-server.js:339:20
-    at async Span.traceAsyncFn (/Users/kinson/native-lab/node_modules/next/dist/trace/trace.js:154:20)
-    at async DevServer.handleRequest (/Users/kinson/native-lab/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
-    at async invokeRender (/Users/kinson/native-lab/node_modules/next/dist/server/lib/router-server.js:179:21)
-    at async handleRequest (/Users/kinson/native-lab/node_modules/next/dist/server/lib/router-server.js:359:24)
-    at async requestHandlerImpl (/Users/kinson/native-lab/node_modules/next/dist/server/lib/router-server.js:383:13)
-    at async Server.requestListener (/Users/kinson/native-lab/node_modules/next/dist/server/lib/start-server.js:141:13) {
-  status: 400,
-  headers: Headers {
-    date: 'Thu, 26 Mar 2026 01:51:01 GMT',
-    'content-type': 'application/json',
-    'content-length': '222',
-    connection: 'keep-alive',
-    'cf-ray': '9e2281fcbc00bfbd-ATL',
-    'cf-cache-status': 'DYNAMIC',
-    server: 'cloudflare',
-    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
-    'x-content-type-options': 'nosniff',
-    'access-control-expose-headers': 'X-Request-ID',
-    'openai-organization': 'personal1-w6mlzw',
-    'openai-processing-ms': '66',
-    'openai-project': 'proj_VjURo7ZGFUlgIcUx7aGpyQzi',
-    'openai-version': '2020-10-01',
-    'x-openai-proxy-wasm': 'v0.1',
-    'x-ratelimit-limit-requests': '1000',
-    'x-ratelimit-limit-tokens': '40000',
-    'x-ratelimit-remaining-requests': '999',
-    'x-ratelimit-remaining-tokens': '39342',
-    'x-ratelimit-reset-requests': '1m26.4s',
-    'x-ratelimit-reset-tokens': '987ms',
-    'x-request-id': 'req_aa7a234154ee4bc7bd2329cf7e83ee3c',
-    'set-cookie': '__cf_bm=97JOos5D.qw1EaxcOU0.ivoWb0gzGJohe.NwfGAeWps-1774489860.5995822-1.0.1.1-SqWe2DBDPJZFF3kDd4TtayfyQi_sNijqpmltavTqCD7cEV3ZO_Y9rrfQAXHx9wITJ3kiNe_kvPUd.Es7gmhov5Jk05c8cTQJXr8Mhya14WLkbq2xwcUooP0eWLuuOFcI; HttpOnly; Secure; Path=/; Domain=api.openai.com; Expires=Thu, 26 Mar 2026 02:21:01 GMT',
-    'alt-svc': 'h3=":443"; ma=86400'
-  },
-  requestID: 'req_aa7a234154ee4bc7bd2329cf7e83ee3c',
-  error: {
-    message: "Invalid value: 'mp4'. Supported values are: 'wav' and 'mp3'.",
-    type: 'invalid_request_error',
-    param: 'messages[1].content[0].input_audio.format',
-    code: 'invalid_value'
-  },
-  code: 'invalid_value',
-  param: 'messages[1].content[0].input_audio.format',
-  type: 'invalid_request_error'
-}
- POST /api/analyze 500 in 2142ms
-[analyze] BadRequestError: 400 Invalid value: 'mp4'. Supported values are: 'wav' and 'mp3'.
-    at APIError.generate (webpack-internal:///(rsc)/./node_modules/openai/core/error.mjs:61:20)
-    at OpenAI.makeStatusError (webpack-internal:///(rsc)/./node_modules/openai/client.mjs:238:71)
-    at OpenAI.makeRequest (webpack-internal:///(rsc)/./node_modules/openai/client.mjs:407:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async POST (webpack-internal:///(rsc)/./src/app/api/analyze/route.ts:33:26)
-    at async /Users/kinson/native-lab/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
-    at async eT.execute (/Users/kinson/native-lab/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
-    at async eT.handle (/Users/kinson/native-lab/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
-    at async doRender (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1366:42)
-    at async cacheEntry.responseCache.get.routeKind (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1588:28)
-    at async DevServer.renderToResponseWithComponentsImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1496:28)
-    at async DevServer.renderPageComponent (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1924:24)
-    at async DevServer.renderToResponseImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:1962:32)
-    at async DevServer.pipeImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:922:25)
-    at async NextNodeServer.handleCatchallRenderRequest (/Users/kinson/native-lab/node_modules/next/dist/server/next-server.js:272:17)
-    at async DevServer.handleRequestImpl (/Users/kinson/native-lab/node_modules/next/dist/server/base-server.js:818:17)
-    at async /Users/kinson/native-lab/node_modules/next/dist/server/dev/next-dev-server.js:339:20
-    at async Span.traceAsyncFn (/Users/kinson/native-lab/node_modules/next/dist/trace/trace.js:154:20)
-    at async DevServer.handleRequest (/Users/kinson/native-lab/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
-    at async invokeRender (/Users/kinson/native-lab/node_modules/next/dist/server/lib/router-server.js:179:21)
-    at async handleRequest (/Users/kinson/native-lab/node_modules/next/dist/server/lib/router-server.js:359:24)
-    at async requestHandlerImpl (/Users/kinson/native-lab/node_modules/next/dist/server/lib/router-server.js:383:13)
-    at async Server.requestListener (/Users/kinson/native-lab/node_modules/next/dist/server/lib/start-server.js:141:13) {
-  status: 400,
-  headers: Headers {
-    date: 'Thu, 26 Mar 2026 01:51:27 GMT',
-    'content-type': 'application/json',
-    'content-length': '222',
-    connection: 'keep-alive',
-    'cf-ray': '9e22829eb885e592-ATL',
-    'cf-cache-status': 'DYNAMIC',
-    server: 'cloudflare',
-    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
-    'x-content-type-options': 'nosniff',
-    'access-control-expose-headers': 'X-Request-ID',
-    'openai-organization': 'personal1-w6mlzw',
-    'openai-processing-ms': '51',
-    'openai-project': 'proj_VjURo7ZGFUlgIcUx7aGpyQzi',
-    'openai-version': '2020-10-01',
-    'x-openai-proxy-wasm': 'v0.1',
-    'x-ratelimit-limit-requests': '1000',
-    'x-ratelimit-limit-tokens': '40000',
-    'x-ratelimit-remaining-requests': '998',
-    'x-ratelimit-remaining-tokens': '39342',
-    'x-ratelimit-reset-requests': '2m27.295s',
-    'x-ratelimit-reset-tokens': '987ms',
-    'x-request-id': 'req_22426cc232d844238b82bd731ec26042',
-    'set-cookie': '__cf_bm=QpjSrVmOzwmf._8eKgMu9A9cctF9nK92m6EryebxoN0-1774489886.5115304-1.0.1.1-zB0k0.azzeMXcaEryoDDnEHVRiZcQ9jFRzhJYARh3K7Vb8xuyPwoeV4D2D5Sw3x9tmbs_tJa0q55.pr5c98n3Pzjo3BvKlVLY27iqcUziM6uIUyP15pLZtLAB9rycw.n; HttpOnly; Secure; Path=/; Domain=api.openai.com; Expires=Thu, 26 Mar 2026 02:21:27 GMT',
-    'alt-svc': 'h3=":443"; ma=86400'
-  },
-  requestID: 'req_22426cc232d844238b82bd731ec26042',
-  error: {
-    message: "Invalid value: 'mp4'. Supported values are: 'wav' and 'mp3'.",
-    type: 'invalid_request_error',
-    param: 'messages[1].content[0].input_audio.format',
-    code: 'invalid_value'
-  },
-  code: 'invalid_value',
-  param: 'messages[1].content[0].input_audio.format',
-  type: 'invalid_request_error'
-}
- POST /api/analyze 500 in 1181ms
- ✓ Compiled in 123ms (513 modules)
- ✓ Compiled in 47ms (251 modules)
- ✓ Compiled in 44ms (251 modules)
+ ✓ Compiled /favicon.ico in 149ms (425 modules)
+ ✓ Compiled (454 modules)
+ GET /favicon.ico 200 in 231ms
+ POST /api/analyze 200 in 2215ms
+ POST /api/analyze 200 in 3588ms
+ GET /favicon.ico 200 in 11ms
+ POST /api/analyze 200 in 3703ms
+ POST /api/analyze 200 in 5389ms
+ POST /api/analyze 200 in 10711ms
+ POST /api/analyze 200 in 9702ms
+ POST /api/analyze 200 in 10017ms
+ POST /api/analyze 200 in 12469ms
+ POST /api/analyze 200 in 4187ms
+ POST /api/analyze 200 in 8260ms
+ ✓ Compiled in 109ms (541 modules)
+ ✓ Compiled in 80ms (541 modules)
+ ✓ Compiled in 179ms (543 modules)
+ GET / 200 in 77ms
+ ✓ Compiled in 198ms (543 modules)
+ ✓ Compiled in 108ms (543 modules)
+ ✓ Compiled in 83ms (543 modules)
+ ✓ Compiled in 85ms (543 modules)
+ ✓ Compiled in 82ms (543 modules)
+ ✓ Compiled in 79ms (543 modules)
+ ✓ Compiled in 83ms (543 modules)
+ ✓ Compiled in 77ms (543 modules)
+ ✓ Compiled in 93ms (543 modules)
+ ✓ Compiled in 99ms (543 modules)
+ ✓ Compiled in 85ms (543 modules)
+ ✓ Compiled in 77ms (543 modules)
+ ✓ Compiled in 107ms (543 modules)
+ ✓ Compiled in 85ms (543 modules)
+ ✓ Compiled in 81ms (543 modules)
+ ✓ Compiled in 121ms (543 modules)
+ ✓ Compiled in 83ms (543 modules)
+ ✓ Compiled in 82ms (543 modules)
+ ✓ Compiled in 95ms (543 modules)
+ ✓ Compiled in 98ms (543 modules)
+ ✓ Compiled in 87ms (543 modules)
+ ✓ Compiled in 90ms (543 modules)
+ ✓ Compiled in 96ms (543 modules)
+[?25h

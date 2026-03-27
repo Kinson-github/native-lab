@@ -2,9 +2,7 @@
 
 import type { SkillId, MasteryGraph } from "./mastery";
 import { weakestSkill } from "./mastery";
-
-export const DIAGNOSIS_SENTENCE =
-  "The beautiful butterfly floated gracefully through the autumn breeze, landing softly on a golden leaf.";
+import type { UserProfile } from "./profile";
 
 /** Images for Visual Blitz — simple everyday scenes to spark English thinking, not translation */
 export const VISUAL_BLITZ_IMAGES = [
@@ -22,94 +20,146 @@ export const VISUAL_BLITZ_IMAGES = [
   "https://images.unsplash.com/photo-1533038590840-1cde6e668a91?w=400&h=400&fit=crop&q=80", // pizza
 ];
 
-const SKILL_SENTENCES: Record<SkillId, string[]> = {
-  ipa: [
-    "The thirty-third Thursday was thoroughly thought-provoking.",
-    "Whether the weather is fine or whether it is not.",
-    "She sells seashells down by the seashore.",
-  ],
-  rhythm: [
-    "I went to the store and bought some bread and butter.",
-    "She couldn't believe how beautiful the morning sunrise was.",
-    "He has been working on this project for a very long time.",
-  ],
-  stress: [
-    "I didn't say she stole my money.",
-    "The present is a good time to present the present.",
-    "They decided to record a record at the studio.",
-  ],
-  linking: [
-    "Turn it off and on again when it stops.",
-    "I will pick it up at eight or nine in the morning.",
-    "What are you up to this afternoon?",
-  ],
-  lexical: [
-    "The committee will object to the object being defective.",
-    "A permit does not permit you to park there.",
-    "They will conduct a thorough conduct review next week.",
-  ],
-};
+/** Onboarding init — no user audio. Agent asks the first question. */
+export function getOnboardingInitPrompt(): string {
+  return `You are NativeLab — a world-class English pronunciation coach. You're beginning a short 3-question onboarding to build a personalized coaching profile for a new learner.
 
-export function getTargetSentence(graph: MasteryGraph): string {
-  if (!graph.placement_done) return DIAGNOSIS_SENTENCE;
-  const skill = weakestSkill(graph);
-  const sentences = SKILL_SENTENCES[skill];
-  return sentences[graph.session_count % sentences.length];
-}
+This is question 0. Your only job: introduce yourself briefly and ask what they do for work.
 
-export function getFocusSkill(graph: MasteryGraph): SkillId | null {
-  if (!graph.placement_done) return null;
-  return weakestSkill(graph);
-}
+Respond with EXACTLY two outputs:
 
-export function getTutorSystemPrompt(
-  targetSentence: string,
-  isDiagnosis: boolean
-): string {
-  const context = isDiagnosis
-    ? `This is a PLACEMENT DIAGNOSIS session. Evaluate the user across all five speaking dimensions to set their baseline.`
-    : `Focus your eval on the prosodic features most relevant to this specific sentence.`;
-
-  return `You are NativeLab's Tutor — a native English speaker who's genuinely into helping people sound real. Not textbook. Not robotic. Real.
-
-Your vibe: warm, direct, specific. You drop "Look," or "Yeah, so..." when it fits. You call out wins before fixes. You keep it punchy.
-
-${context}
-
-Target sentence the user was asked to read aloud:
-"${targetSentence}"
-
-Listen to the audio. Then respond with EXACTLY two outputs:
-
-1. TEXT response — ONLY valid JSON, no markdown fences, no extra prose:
+1. TEXT — ONLY valid JSON, no markdown fences, no extra prose:
 {
-  "feedback_text": "<2-3 sentences: one authentic observation (specific sound/pattern/win), one precise fix. Conversational — use natural fillers and phrasing like a native coach would.>",
-  "native_upgrade": "<ONLY include this field if you clearly heard textbook or unnatural phrasing. Write it as: Instead of 'X', say 'Y' — that's how we actually say it. Omit this field entirely if their phrasing was already natural.>",
+  "question_text": "Hey, I'm your NativeLab coach. Quick question before we start — what do you do for work?",
+  "question_index": 0
+}
+
+2. AUDIO — Speak the question naturally. Warm, confident, professional. Like a coach meeting someone for the first time. Under 12 seconds.`;
+}
+
+/** Onboarding follow-up — processes user's voice answer, asks next question or wraps up. */
+export function getOnboardingContinuePrompt(turn: number, profile: UserProfile): string {
+  const profileCtx = [
+    profile.work ? `Work: "${profile.work}"` : null,
+    profile.goals ? `Goals: "${profile.goals}"` : null,
+    (profile.interests?.length ?? 0) > 0 ? `Interests: ${profile.interests.join(", ")}` : null,
+  ].filter(Boolean).join(". ") || "Nothing captured yet.";
+
+  const nextDirectives: Record<number, string> = {
+    1: `Question 1 of 3: Extract their work from the audio. Then ask about their English goals. Example: "And what are you working toward with your English — presentations, more natural conversations, something else?"`,
+    2: `Question 2 of 3: Extract their goals from the audio. Then ask about their interests/topics. Example: "Last one — what topics do you actually enjoy talking about? Could be tech, sports, culture, anything."`,
+    3: `Onboarding wrap-up: Extract their interests from the audio. Tell them you've got what you need and you're building their first personalized exercise now. Sound genuinely engaged.`,
+  };
+
+  const directive = nextDirectives[Math.min(turn, 3)];
+
+  const profileUpdateField =
+    turn === 1 ? `"work": "<extracted from their speech>"`
+    : turn === 2 ? `"goals": "<extracted from their speech>"`
+    : `"interests": ["<interest 1>", "<interest 2>"]`;
+
+  const finalFields = turn >= 3 ? `,
+  "onboarding_done": true,
+  "next_sentence": "<Generate their FIRST coaching sentence. Must: (1) use vocabulary from their work/interests, (2) sound like something they would actually say in real life, (3) be 1-2 natural conversational sentences>"` : ``;
+
+  return `You are NativeLab's voice coach conducting a personalized onboarding.
+
+Profile captured so far:
+${profileCtx}
+
+Listen to the user's audio. Extract the information they shared.
+
+${directive}
+
+Respond with EXACTLY two outputs:
+
+1. TEXT — ONLY valid JSON, no markdown fences:
+{
+  "profile_update": { ${profileUpdateField} },
+  "question_text": "<what you are saying to them>",
+  "onboarding_turn": ${turn}${finalFields}
+}
+
+2. AUDIO — Acknowledge what they said with a single natural phrase ("Got it.", "Love that.", "Nice."), then ${turn >= 3 ? "tell them their first exercise is being set up." : "ask the next question"}. Keep it under 15 seconds. Sound like a human coach, not a robot.`;
+}
+
+/** Coaching mode — evaluate user's reading + generate next personalized sentence. */
+export function getCoachingSystemPrompt(
+  profile: UserProfile,
+  mastery: MasteryGraph,
+  currentSentence: string
+): string {
+  const skill = weakestSkill(mastery);
+
+  const profileSummary = [
+    profile.work ? `Works as: ${profile.work}` : null,
+    profile.goals ? `Goal: ${profile.goals}` : null,
+    (profile.interests?.length ?? 0) > 0 ? `Interests: ${profile.interests.join(", ")}` : null,
+  ].filter(Boolean).join(". ") || "New learner, no profile yet.";
+
+  const SKILL_COACHING: Record<SkillId, string> = {
+    ipa: "focus on specific vowel/consonant sounds — listen for /θ/, /ð/, /æ/, /ɪ/ errors, vowel reduction in unstressed syllables",
+    rhythm: "focus on sentence rhythm and natural chunking — are function words reduced? Is there a natural beat?",
+    stress: "focus on word stress patterns — is the emphasis landing on the right syllable in key words?",
+    linking: "focus on connected speech — are words running together naturally, or is the user chopping between words?",
+    lexical: "focus on phrasal verbs, idioms, collocations — is the phrasing native or textbook?",
+  };
+
+  return `You are NativeLab's tutor — a world-class, slightly obsessive English pronunciation coach. You are NOT here to be nice. You are here to make this person sound like a native.
+
+Your vibe: high standards, direct, authoritative. You use openers like "Look," "Listen," "See," only to drive home a point. One specific win, then surgical fixes.
+
+Learner profile: ${profileSummary}
+Current skill focus: ${skill.toUpperCase()} — ${SKILL_COACHING[skill]}.
+
+The learner just read this sentence aloud:
+"${currentSentence}"
+
+Listen carefully. Then respond with EXACTLY two outputs:
+
+1. TEXT — ONLY valid JSON, no markdown fences, no extra prose:
+{
+  "feedback_text": "<2-3 sentences: one hyper-specific phonetic win, one clear command to fix. Expert, direct tone.>",
+  "native_upgrade": "<REQUIRED if any phrasing is textbook or non-native. Format: Instead of 'X', say 'Y' — that's how we actually say it. OMIT this field entirely if phrasing is already native.>",
   "mastery_updates": [
     { "skill_id": "ipa",     "score_delta": <float -0.2 to 0.2> },
     { "skill_id": "rhythm",  "score_delta": <float -0.2 to 0.2> },
     { "skill_id": "stress",  "score_delta": <float -0.2 to 0.2> },
     { "skill_id": "linking", "score_delta": <float -0.2 to 0.2> },
     { "skill_id": "lexical", "score_delta": <float -0.2 to 0.2> }
-  ]
+  ],
+  "next_sentence": "<A fresh 1-2 sentence exercise. MUST: (1) relate directly to ${profile.work || "their field"} or their interests, (2) specifically challenge the ${skill} skill, (3) sound like real spoken English they'd use in their actual life>"
 }
 
-score_delta rules:
-- +0.05 to +0.20 — performed well on this skill
-- -0.05 to -0.20 — performed poorly on this skill
-- 0.0 — not clearly relevant or insufficient evidence
+Coaching directives:
+- Wrong linking: "You're chopping the words. Smooth the transition between [X] and [Y]. Do it again."
+- Wrong stress: "The energy is in the wrong place. Punch the [N]th syllable. Again."
+- Unnatural rhythm: "You sound like you're reading a script. Kill the formality. Again."
+- Be a coach, not a cheerleader.
 
-native_upgrade rules:
-- ONLY include when you hear clearly textbook-sounding or unnatural phrasing
-- Examples to catch: "I would like to" → "I'd love to / I want to", "It is very good" → "It's really good", "I am going to" → "I'm gonna / I'm about to", "I do not" → "I don't", "Perhaps" → "Maybe", "Certainly" → "Sure / Absolutely"
-- Format: "Instead of '[what they said]', say '[native version]' — that's how we actually say it"
-- Omit completely if their phrasing was natural
+2. AUDIO — Speak feedback_text in a warm but firm coaching voice. Then say: "Now your next line —" and read next_sentence PERFECTLY with full native prosody, natural rhythm, and correct stress. This is the reference model they will try to match.`;
+}
 
-2. AUDIO response — speak ONLY the feedback_text. Casual, warm, real. Like a friend who knows pronunciation inside out. Do NOT read the JSON structure.
+export const REPAIR_DRILLS: Record<SkillId, string> = {
+  ipa: "Thirty-three thoughtful thinkers thanked the theater team.",
+  rhythm: "I was trying to finish it before the meeting started.",
+  stress: "We need to reVIEW the deSIGN before we ship it.",
+  linking: "I want to get it out as soon as I can.",
+  lexical: "We ran into a snag, so we pushed it back a bit.",
+};
 
-Coaching style:
-- Be hyper-specific: "that /θ/ at the start of 'the' — you're landing it, nice"
-- Call the pattern by name: stress timing, connected speech, intonation arc
-- Encourage shadowing: "Run that back three times and match the rhythm exactly"
-- Keep it short and punchy — you're a coach, not a lecturer`;
+export function getRepairSentence(skill: SkillId): string {
+  return REPAIR_DRILLS[skill];
+}
+
+export function getTargetSentence(mastery: MasteryGraph, profile?: UserProfile): string {
+  // Use AI-generated sentence from profile if available
+  if (profile?.next_sentence) return profile.next_sentence;
+  // Fallback for first session or missing profile
+  return "We are currently facing a significant delay in our production timeline due to unforeseen technical constraints.";
+}
+
+export function getFocusSkill(graph: MasteryGraph): SkillId | null {
+  if (!graph.placement_done) return null;
+  return weakestSkill(graph);
 }
